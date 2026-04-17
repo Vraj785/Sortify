@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sortify — Sort Smart. Live Green.</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --green-100: #d4f5e2;
+  --green-200: #aaeac8;
+  --green-300: #7ddcad;
+  --green-400: #4ecf90;
+  --green-500: #2ebb76;
+  --green-600: #1fa860;
+  --mint: #e8f8f0;
+  --sage: #c8eedd;
+  --bg-main: #f4fbf7;
+  --bg-card: rgba(255,255,255,0.82);
+  --text-primary: #1a2e25;
+  --text-secondary: #5a7a68;
+  --border: rgba(78,207,144,0.22);
+  --shadow: 0 8px 40px rgba(46,187,118,0.12);
+  --shadow-hover: 0 20px 60px rgba(46,187,118,0.22);
+  --nav-bg: rgba(244,251,247,0.92);
+  --grad: linear-gradient(135deg, #aaeac8, #7ddcad);
+  --grad-text: linear-gradient(135deg, #1fa860, #0ea5a0);
+}
+[data-theme="dark"] {
+  --mint: #091a12;
+  --bg-main: #0a1a12;
+  --bg-card: rgba(12,28,20,0.85);
+  --text-primary: #d4f5e2;
+  --text-secondary: #5a9a78;
+  --border: rgba(78,207,144,0.14);
+  --shadow: 0 8px 40px rgba(0,0,0,0.4);
+  --shadow-hover: 0 20px 60px rgba(0,0,0,0.55);
+  --nav-bg: rgba(10,26,18,0.95);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg-main);color:var(--text-primary);overflow-x:hidden;transition:background 0.3s,color 0.3s;}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:14px 48px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(24px);background:var(--nav-bg);border-bottom:1px solid var(--border);transition:all 0.3s;}
+.logo-wrap{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo-icon{width:38px;height:38px;position:relative;flex-shrink:0;}
+.logo-icon svg{width:38px;height:38px;}
+.logo-text{font-family:'Syne',sans-serif;font-weight:800;font-size:21px;background:var(--grad-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-0.5px;}
+.nav-links{display:flex;gap:26px;list-style:none;align-items:center;}
+.nav-links a{text-decoration:none;color:var(--text-secondary);font-size:14px;font-weight:500;transition:color 0.2s;}
+.nav-links a:hover{color:var(--green-500);}
+.theme-btn{background:var(--grad);border:none;padding:8px 20px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;color:#0d2e1a;transition:all 0.25s;box-shadow:0 2px 14px rgba(78,207,144,0.35);}
+.theme-btn:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(78,207,144,0.5);}
+
+/* ─── HERO ─── */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:120px 40px 80px;background:linear-gradient(160deg,var(--mint) 0%,var(--bg-main) 100%);}
+.hero-blob{position:absolute;border-radius:50%;pointer-events:none;animation:blob 9s ease-in-out infinite;}
+.b1{width:450px;height:450px;background:radial-gradient(circle,rgba(170,234,200,0.38),transparent 68%);top:-120px;left:-120px;animation-delay:0s;}
+.b2{width:300px;height:300px;background:radial-gradient(circle,rgba(78,207,144,0.2),transparent 68%);bottom:40px;right:-80px;animation-delay:3s;}
+.b3{width:200px;height:200px;background:radial-gradient(circle,rgba(125,220,173,0.22),transparent 68%);top:45%;left:5%;animation-delay:5s;}
+.b4{width:140px;height:140px;background:radial-gradient(circle,rgba(46,187,118,0.15),transparent 68%);top:20%;right:10%;animation-delay:1.5s;}
+@keyframes blob{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-28px) scale(1.07);}}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:760px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.6);backdrop-filter:blur(10px);border:1px solid var(--border);padding:7px 20px;border-radius:30px;font-size:13px;color:var(--text-secondary);font-weight:500;margin-bottom:30px;animation:fadeUp 0.7s ease both;}
+[data-theme="dark"] .hero-badge{background:rgba(12,28,20,0.6);}
+h1.hero-title{font-family:'Syne',sans-serif;font-size:clamp(44px,7.5vw,92px);font-weight:800;line-height:1.02;margin-bottom:24px;animation:fadeUp 0.7s 0.15s ease both;}
+.grad-text{background:var(--grad-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:18px;color:var(--text-secondary);line-height:1.75;max-width:530px;margin:0 auto 40px;animation:fadeUp 0.7s 0.3s ease both;}
+.cta-btn{display:inline-block;padding:16px 44px;background:linear-gradient(135deg,var(--green-400),var(--green-500));color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:16px;border-radius:50px;text-decoration:none;border:none;cursor:pointer;transition:all 0.3s;animation:fadeUp 0.7s 0.45s ease both;box-shadow:0 6px 32px rgba(46,187,118,0.4);}
+.cta-btn:hover{transform:translateY(-3px);box-shadow:0 12px 48px rgba(46,187,118,0.55);}
+.hero-waste-imgs{display:flex;gap:16px;justify-content:center;margin-top:50px;flex-wrap:wrap;animation:fadeUp 0.7s 0.6s ease both;}
+.waste-chip{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 14px;background:var(--bg-card);border:1px solid var(--border);border-radius:18px;backdrop-filter:blur(12px);box-shadow:var(--shadow);transition:all 0.3s;cursor:default;}
+.waste-chip:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);}
+.waste-chip img{width:52px;height:52px;object-fit:contain;}
+.waste-chip span{font-size:11px;font-weight:600;color:var(--text-secondary);text-align:center;}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);color:var(--text-secondary);font-size:13px;animation:bounce 2s infinite;}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(9px);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px);}to{opacity:1;transform:translateY(0);}}
+
+/* ─── SECTIONS ─── */
+section{padding:90px 40px;}
+.sec-label{display:inline-block;background:linear-gradient(135deg,rgba(170,234,200,0.25),rgba(78,207,144,0.18));border:1px solid var(--border);color:var(--green-600);padding:5px 16px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;}
+h2.sec-title{font-family:'Syne',sans-serif;font-size:clamp(26px,3.5vw,46px);font-weight:800;line-height:1.12;margin-bottom:10px;}
+.sec-sub{color:var(--text-secondary);font-size:16px;max-width:500px;margin:0 auto;}
+.sec-head{text-align:center;margin-bottom:58px;}
+
+/* ─── GLASS CARD ─── */
+.gc{background:var(--bg-card);backdrop-filter:blur(18px);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow);transition:all 0.3s;}
+.gc:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);}
+
+/* ─── CATEGORIES STRIP ─── */
+#categories{background:var(--mint);padding:60px 40px;}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;max-width:1100px;margin:0 auto;}
+.cat-card{padding:28px 20px;text-align:center;border-radius:22px;cursor:default;position:relative;overflow:hidden;}
+.cat-card::before{content:'';position:absolute;inset:0;opacity:0.06;background-image:radial-gradient(circle at 30% 30%,#fff 1px,transparent 1px),radial-gradient(circle at 70% 70%,#fff 1px,transparent 1px);background-size:20px 20px;}
+.cat-img-wrap{width:80px;height:80px;border-radius:18px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.cat-img-wrap img{width:64px;height:64px;object-fit:contain;transition:transform 0.3s;}
+.cat-card:hover .cat-img-wrap img{transform:scale(1.12) rotate(-4deg);}
+.cat-card h3{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:5px;}
+.cat-card p{font-size:12px;color:var(--text-secondary);}
+.cat-card.bio{background:linear-gradient(135deg,rgba(170,234,200,0.3),rgba(200,238,221,0.3));border:1px solid rgba(78,207,144,0.2);}
+.cat-card.non-bio{background:linear-gradient(135deg,rgba(160,216,239,0.3),rgba(200,228,245,0.3));border:1px solid rgba(100,180,230,0.2);}
+.cat-card.hazardous{background:linear-gradient(135deg,rgba(255,215,160,0.3),rgba(255,190,110,0.2));border:1px solid rgba(230,160,60,0.25);}
+.cat-card.ewaste{background:linear-gradient(135deg,rgba(220,180,255,0.25),rgba(190,150,240,0.15));border:1px solid rgba(180,120,240,0.2);}
+.cat-card.dry{background:linear-gradient(135deg,rgba(255,230,170,0.3),rgba(245,205,120,0.2));border:1px solid rgba(210,170,60,0.2);}
+
+/* ─── UPLOAD ─── */
+#upload{background:linear-gradient(160deg,var(--mint) 0%,var(--bg-main) 100%);}
+.upload-wrap{max-width:720px;margin:0 auto;}
+.drop-zone{border:2px dashed rgba(78,207,144,0.5);border-radius:26px;padding:64px 40px;text-align:center;background:var(--bg-card);backdrop-filter:blur(18px);cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden;}
+.drop-zone:hover,.drop-zone.over{border-color:var(--green-400);background:rgba(78,207,144,0.05);box-shadow:0 0 0 6px rgba(78,207,144,0.1),var(--shadow);}
+.dz-icon{font-size:62px;display:block;margin-bottom:16px;transition:transform 0.3s;}
+.drop-zone:hover .dz-icon{transform:translateY(-10px);}
+.dz-title{font-family:'Syne',sans-serif;font-size:21px;font-weight:700;margin-bottom:8px;}
+.dz-sub{color:var(--text-secondary);font-size:14px;margin-bottom:28px;}
+.btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-g{padding:11px 26px;border-radius:30px;font-weight:600;font-size:14px;cursor:pointer;transition:all 0.25s;border:none;font-family:'DM Sans',sans-serif;}
+.btn-fill{background:linear-gradient(135deg,var(--green-400),var(--green-500));color:#fff;}
+.btn-fill:hover{transform:translateY(-2px);box-shadow:0 4px 22px rgba(78,207,144,0.45);}
+.btn-ghost{background:transparent;border:1.5px solid rgba(78,207,144,0.45)!important;color:var(--text-primary);}
+.btn-ghost:hover{background:rgba(78,207,144,0.08);}
+#preview-zone{margin-top:28px;display:none;}
+#prev-img{width:100%;max-height:280px;object-fit:cover;border-radius:16px;margin-bottom:18px;}
+
+/* SCAN ANIMATION */
+.scan-overlay{position:absolute;inset:0;border-radius:16px;pointer-events:none;display:none;overflow:hidden;}
+.scan-line{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,rgba(78,207,144,0.9),transparent);box-shadow:0 0 20px rgba(78,207,144,0.7),0 0 40px rgba(78,207,144,0.4);animation:scan 2s ease-in-out infinite;}
+@keyframes scan{0%{top:0%;opacity:0;}5%{opacity:1;}95%{opacity:1;}100%{top:100%;opacity:0;}}
+.scan-corners::before,.scan-corners::after{content:'';position:absolute;width:24px;height:24px;border-color:rgba(78,207,144,0.9);border-style:solid;}
+.scan-corners::before{top:8px;left:8px;border-width:3px 0 0 3px;border-radius:4px 0 0 0;}
+.scan-corners::after{bottom:8px;right:8px;border-width:0 3px 3px 0;border-radius:0 0 4px 0;}
+.scan-corner-tr{position:absolute;top:8px;right:8px;width:24px;height:24px;border-top:3px solid rgba(78,207,144,0.9);border-right:3px solid rgba(78,207,144,0.9);border-radius:0 4px 0 0;}
+.scan-corner-bl{position:absolute;bottom:8px;left:8px;width:24px;height:24px;border-bottom:3px solid rgba(78,207,144,0.9);border-left:3px solid rgba(78,207,144,0.9);border-radius:0 0 0 4px;}
+.scan-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(78,207,144,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(78,207,144,0.05) 1px,transparent 1px);background-size:20px 20px;}
+.scan-pulse{position:absolute;inset:0;border-radius:16px;animation:pulseBorder 1s ease-in-out infinite;}
+@keyframes pulseBorder{0%,100%{box-shadow:inset 0 0 0 2px rgba(78,207,144,0.2);}50%{box-shadow:inset 0 0 0 2px rgba(78,207,144,0.6);}}
+.scan-txt{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.65);color:#7ddcad;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;padding:6px 16px;border-radius:30px;white-space:nowrap;display:flex;align-items:center;gap:6px;}
+.scan-dot{width:8px;height:8px;border-radius:50%;background:#7ddcad;animation:dotBlink 0.8s ease-in-out infinite;}
+@keyframes dotBlink{0%,100%{opacity:1;}50%{opacity:0.2;}}
+.img-wrap{position:relative;border-radius:16px;overflow:hidden;margin-bottom:18px;}
+
+.prog-track{background:rgba(78,207,144,0.12);border-radius:30px;height:8px;overflow:hidden;margin-bottom:10px;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--green-300),var(--green-500));border-radius:30px;width:0%;transition:width 0.08s linear;}
+.prog-txt{color:var(--text-secondary);font-size:14px;text-align:center;}
+#file-inp{display:none;}
+.samples{margin-top:30px;text-align:center;}
+.samples p{color:var(--text-secondary);font-size:13px;font-weight:500;margin-bottom:14px;}
+.sample-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+
+/* ─── RESULT ─── */
+#result{background:var(--bg-main);padding:60px 40px;}
+.res-wrap{max-width:860px;margin:0 auto;display:none;overflow:hidden;}
+.res-header{background:linear-gradient(135deg,rgba(170,234,200,0.2),rgba(78,207,144,0.12));padding:18px 32px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;}
+.res-header span{font-family:'Syne',sans-serif;font-weight:700;font-size:17px;}
+.analyzed-badge{margin-left:auto;background:linear-gradient(135deg,var(--green-400),var(--green-500));color:#fff;font-size:11px;font-weight:700;padding:4px 14px;border-radius:20px;letter-spacing:0.5px;}
+.res-body{display:grid;grid-template-columns:1fr 1fr;}
+@media(max-width:620px){.res-body{grid-template-columns:1fr;}}
+.res-left{padding:36px;text-align:center;border-right:1px solid var(--border);}
+.res-right{padding:36px;}
+.ring-wrap{position:relative;width:128px;height:128px;margin:0 auto 18px;}
+.ring-wrap svg{transform:rotate(-90deg);}
+.ring-bg{fill:none;stroke:rgba(78,207,144,0.14);stroke-width:8;}
+.ring-prog{fill:none;stroke:url(#rg);stroke-width:8;stroke-linecap:round;stroke-dasharray:338;stroke-dashoffset:338;transition:stroke-dashoffset 1.4s ease;}
+.ring-inner{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;}
+.ring-pct{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;}
+.ring-lbl{font-size:11px;color:var(--text-secondary);}
+.waste-name{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;margin-bottom:6px;}
+.type-badge{display:inline-block;padding:5px 16px;border-radius:20px;font-size:13px;font-weight:600;margin-bottom:14px;}
+.waste-result-img{width:72px;height:72px;object-fit:contain;margin:0 auto 4px;display:block;}
+.res-right h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:18px;}
+.d-row{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;}
+.d-icon{font-size:20px;flex-shrink:0;margin-top:1px;}
+.d-text{font-size:14px;color:var(--text-secondary);line-height:1.6;}
+
+/* ─── TIPS ─── */
+#tips{background:var(--mint);}
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;max-width:1060px;margin:0 auto;display:none;}
+.tip-card{padding:28px 24px;opacity:0;transform:translateY(22px);transition:all 0.5s ease;}
+.tip-card.in{opacity:1;transform:translateY(0);}
+.tip-icon{font-size:36px;margin-bottom:14px;display:block;}
+.tip-card h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:8px;}
+.tip-card p{color:var(--text-secondary);font-size:14px;line-height:1.65;}
+#tips-ph{text-align:center;color:var(--text-secondary);font-size:15px;padding:24px;}
+
+/* ─── IMPACT ─── */
+#impact{background:var(--bg-main);}
+.impact-wrap{max-width:940px;margin:0 auto;}
+.impact-hero{text-align:center;padding:48px 32px;margin-bottom:24px;}
+.big-num{font-family:'Syne',sans-serif;font-size:clamp(52px,9vw,100px);font-weight:800;background:var(--grad-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;}
+.big-lbl{font-size:17px;color:var(--text-secondary);margin-top:8px;}
+.streak-wrap{max-width:560px;margin:32px auto 0;text-align:center;}
+.streak-lbl{font-size:14px;color:var(--text-secondary);margin-bottom:10px;font-weight:500;}
+.streak-track{background:rgba(78,207,144,0.12);border-radius:30px;height:12px;overflow:hidden;margin-bottom:10px;}
+.streak-bar{height:100%;background:linear-gradient(90deg,var(--green-300),var(--green-500));border-radius:30px;width:0%;transition:width 1.6s ease;}
+.streak-pts{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;}
+.stat-card{padding:24px;text-align:center;}
+.stat-n{font-family:'Syne',sans-serif;font-size:34px;font-weight:800;background:var(--grad-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.stat-l{color:var(--text-secondary);font-size:13px;margin-top:4px;}
+
+/* ─── NEARBY ─── */
+#nearby{background:var(--mint);}
+.map-box{max-width:840px;margin:0 auto;border-radius:24px;overflow:hidden;position:relative;height:360px;background:linear-gradient(135deg,rgba(170,234,200,0.1),rgba(78,207,144,0.06));border:1px solid var(--border);}
+.map-grid-bg{display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(6,1fr);height:100%;gap:3px;padding:12px;}
+.mc{border-radius:4px;background:rgba(78,207,144,0.04);}
+.pin{position:absolute;font-size:24px;cursor:pointer;transition:transform 0.2s;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.12));}
+.pin:hover{transform:scale(1.35) translateY(-4px);}
+.pin-tip{position:absolute;bottom:115%;left:50%;transform:translateX(-50%);background:var(--bg-card);backdrop-filter:blur(10px);border:1px solid var(--border);padding:6px 13px;border-radius:10px;font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.2s;color:var(--text-primary);box-shadow:var(--shadow);}
+.pin:hover .pin-tip{opacity:1;}
+.map-legend-box{position:absolute;top:16px;left:16px;background:var(--bg-card);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:14px;padding:14px 18px;}
+.map-legend-box h4{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:10px;}
+.nb-item{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--text-secondary);margin-bottom:5px;}
+.nb-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+
+/* ─── FEEDBACK ─── */
+#feedback{background:var(--bg-main);}
+.feedback-wrap{max-width:680px;margin:0 auto;}
+.fb-form{padding:44px 40px;}
+.fb-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.fb-group{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
+.fb-group label{font-size:13px;font-weight:600;color:var(--text-secondary);}
+.fb-group input,.fb-group textarea,.fb-group select{background:var(--bg-main);border:1.5px solid var(--border);border-radius:12px;padding:12px 16px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text-primary);transition:all 0.25s;outline:none;}
+.fb-group input:focus,.fb-group textarea:focus,.fb-group select:focus{border-color:var(--green-400);box-shadow:0 0 0 3px rgba(78,207,144,0.15);}
+.fb-group textarea{resize:vertical;min-height:110px;}
+.fb-group select option{background:var(--bg-main);}
+.star-row{display:flex;gap:6px;}
+.star{font-size:28px;cursor:pointer;transition:transform 0.15s;color:#ccc;user-select:none;}
+.star:hover,.star.on{color:#f5c842;transform:scale(1.2);}
+.fb-submit{width:100%;padding:14px;background:linear-gradient(135deg,var(--green-400),var(--green-500));color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:16px;border:none;border-radius:14px;cursor:pointer;transition:all 0.3s;}
+.fb-submit:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(78,207,144,0.45);}
+.fb-success{display:none;text-align:center;padding:40px;}
+.fb-success .success-icon{font-size:60px;margin-bottom:16px;}
+.fb-success h3{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;margin-bottom:10px;}
+.fb-success p{color:var(--text-secondary);}
+
+/* ─── ABOUT ─── */
+#about{background:linear-gradient(160deg,var(--mint),var(--bg-main));}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:1060px;margin:0 auto;align-items:center;}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr;}.about-img-col{order:-1;}}
+.about-img-col{position:relative;}
+.about-main-img{width:100%;border-radius:24px;overflow:hidden;position:relative;}
+.about-main-img img{width:100%;height:340px;object-fit:cover;display:block;}
+.about-badge-float{position:absolute;bottom:-20px;right:-20px;background:var(--bg-card);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:18px;padding:20px 24px;box-shadow:var(--shadow);text-align:center;}
+.about-badge-float .big{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;background:var(--grad-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.about-badge-float .lbl{font-size:11px;color:var(--text-secondary);font-weight:600;}
+.about-text h2{font-family:'Syne',sans-serif;font-size:clamp(28px,3vw,40px);font-weight:800;line-height:1.14;margin-bottom:18px;}
+.about-text p{color:var(--text-secondary);font-size:15px;line-height:1.8;margin-bottom:16px;}
+.team-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;}
+.team-chip{display:flex;align-items:center;gap:10px;background:var(--bg-card);border:1px solid var(--border);border-radius:40px;padding:8px 18px 8px 8px;box-shadow:var(--shadow);}
+.team-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;}
+.team-info{display:flex;flex-direction:column;}
+.team-name{font-size:13px;font-weight:700;}
+.team-role{font-size:11px;color:var(--text-secondary);}
+.mission-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+.m-pill{padding:6px 16px;border-radius:20px;font-size:12px;font-weight:600;background:linear-gradient(135deg,rgba(170,234,200,0.25),rgba(78,207,144,0.18));border:1px solid var(--border);color:var(--green-600);}
+
+/* ─── FOOTER ─── */
+footer{background:var(--bg-main);border-top:1px solid var(--border);padding:48px;text-align:center;color:var(--text-secondary);font-size:14px;}
+.foot-logo{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px;}
+.foot-logo-text{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;background:var(--grad-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.foot-links{display:flex;gap:20px;justify-content:center;margin:14px 0;flex-wrap:wrap;}
+.foot-links a{text-decoration:none;color:var(--text-secondary);font-size:13px;transition:color 0.2s;}
+.foot-links a:hover{color:var(--green-500);}
+
+/* ─── REVEAL ─── */
+.rv{opacity:0;transform:translateY(30px);transition:all 0.7s ease;}
+.rv.on{opacity:1;transform:translateY(0);}
+
+@media(max-width:768px){
+  nav{padding:14px 20px;}
+  .nav-links{display:none;}
+  section{padding:64px 20px;}
+  .about-grid{gap:28px;}
+  .fb-row{grid-template-columns:1fr;}
+  .about-badge-float{right:0;bottom:-14px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a class="logo-wrap" href="#hero">
+    <!-- Sortify Logo: leaf-meets-waveform, Spotify-inspired rounded shape -->
+    <div class="logo-icon">
+      <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="38" height="38" rx="11" fill="url(#lg1)"/>
+        <!-- Three recycling bars, Spotify-like but eco-themed -->
+        <rect x="8" y="22" width="4" height="9" rx="2" fill="white" opacity="0.95"/>
+        <rect x="14" y="16" width="4" height="15" rx="2" fill="white" opacity="0.85"/>
+        <rect x="20" y="11" width="4" height="20" rx="2" fill="white" opacity="0.75"/>
+        <rect x="26" y="7" width="4" height="24" rx="2" fill="white" opacity="0.65"/>
+        <!-- Leaf accent on top-right -->
+        <path d="M25 6 Q31 4 33 10 Q27 11 25 6Z" fill="rgba(255,255,255,0.9)"/>
+        <defs>
+          <linearGradient id="lg1" x1="0" y1="0" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#2ebb76"/>
+            <stop offset="100%" stop-color="#0ea5a0"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <span class="logo-text">Sortify</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#upload">Classify</a></li>
+    <li><a href="#tips">Tips</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#nearby">Find Centers</a></li>
+    <li><a href="#feedback">Feedback</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <button class="theme-btn" id="themeBtn">🌙 Dark</button>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-blob b1"></div><div class="hero-blob b2"></div>
+  <div class="hero-blob b3"></div><div class="hero-blob b4"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌿 AI-Powered Smart Waste Classification</div>
+    <h1 class="hero-title">Sort Smart.<br/><span class="grad-text">Live Green.</span></h1>
+    <p class="hero-sub">Upload any waste image and Sortify's AI instantly classifies it — giving you the right disposal method to protect our planet, one item at a time.</p>
+    <a href="#upload" class="cta-btn">✨ Try Sortify Free — No Signup</a>
+    <!-- Waste type chips with real Unsplash images -->
+    <div class="hero-waste-imgs">
+      <div class="waste-chip">
+        <img src="https://cdn-icons-png.flaticon.com/512/2463/2463490.png" alt="Plastic"/>
+        <span>Plastic</span>
+      </div>
+      <div class="waste-chip">
+        <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Food Waste"/>
+        <span>Food Waste</span>
+      </div>
+      <div class="waste-chip">
+        <img src="https://cdn-icons-png.flaticon.com/512/1973/1973493.png" alt="Cardboard"/>
+        <span>Cardboard</span>
+      </div>
+      <div class="waste-chip">
+        <img src="https://cdn-icons-png.flaticon.com/512/922/922688.png" alt="Battery"/>
+        <span>E-Waste</span>
+      </div>
+      <div class="waste-chip">
+        <img src="https://cdn-icons-png.flaticon.com/512/2203/2203124.png" alt="Glass"/>
+        <span>Glass</span>
+      </div>
+      <div class="waste-chip">
+        <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" alt="Coffee Cup"/>
+        <span>Coffee Cup</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">↓ scroll</div>
+</section>
+
+<!-- ─── CATEGORIES ─── -->
+<section id="categories" style="padding:72px 40px;">
+  <div class="sec-head rv">
+    <div class="sec-label">Waste Types</div>
+    <h2 class="sec-title">Know Your Waste</h2>
+    <p class="sec-sub">Understanding waste categories is the first step to smarter disposal</p>
+  </div>
+  <div class="cat-grid rv">
+    <div class="cat-card bio gc">
+      <div class="cat-img-wrap" style="background:rgba(170,234,200,0.3);">
+        <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Biodegradable"/>
+      </div>
+      <h3>Biodegradable</h3>
+      <p>Food scraps, leaves, garden waste — breaks down naturally</p>
+    </div>
+    <div class="cat-card non-bio gc">
+      <div class="cat-img-wrap" style="background:rgba(160,216,239,0.3);">
+        <img src="https://cdn-icons-png.flaticon.com/512/2463/2463490.png" alt="Non-Biodegradable"/>
+      </div>
+      <h3>Non-Biodegradable</h3>
+      <p>Plastic bottles, bags, styrofoam — needs special recycling</p>
+    </div>
+    <div class="cat-card non-bio gc" style="background:linear-gradient(135deg,rgba(200,238,221,0.3),rgba(160,216,239,0.2));">
+      <div class="cat-img-wrap" style="background:rgba(200,238,221,0.4);">
+        <img src="https://cdn-icons-png.flaticon.com/512/2203/2203124.png" alt="Recyclable"/>
+      </div>
+      <h3>Recyclable</h3>
+      <p>Glass, paper, metals — can be processed into new materials</p>
+    </div>
+    <div class="cat-card hazardous gc">
+      <div class="cat-img-wrap" style="background:rgba(255,215,160,0.35);">
+        <img src="https://cdn-icons-png.flaticon.com/512/922/922688.png" alt="Hazardous"/>
+      </div>
+      <h3>Hazardous</h3>
+      <p>Batteries, chemicals, medicines — handle with care</p>
+    </div>
+    <div class="cat-card ewaste gc">
+      <div class="cat-img-wrap" style="background:rgba(220,180,255,0.25);">
+        <img src="https://cdn-icons-png.flaticon.com/512/2910/2910773.png" alt="E-Waste"/>
+      </div>
+      <h3>E-Waste</h3>
+      <p>Old electronics, phones, cables — requires certified disposal</p>
+    </div>
+    <div class="cat-card dry gc">
+      <div class="cat-img-wrap" style="background:rgba(255,230,170,0.35);">
+        <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" alt="Coffee Cup"/>
+      </div>
+      <h3>Single-Use</h3>
+      <p>Coffee cups, straws, cutlery — reduce, then recycle right</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── UPLOAD ─── -->
+<section id="upload">
+  <div class="sec-head rv">
+    <div class="sec-label">Step 1</div>
+    <h2 class="sec-title">Scan Your Waste</h2>
+    <p class="sec-sub">Drag & drop, browse, snap a photo, or use voice — Sortify does the rest</p>
+  </div>
+  <div class="upload-wrap rv">
+    <div class="drop-zone" id="dropZone" ondrop="handleDrop(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave()">
+      <span class="dz-icon">🔍</span>
+      <div class="dz-title">Drop your waste image here</div>
+      <div class="dz-sub">Supports JPG, PNG, WEBP · Max 10MB</div>
+      <div class="btn-row">
+        <button class="btn-g btn-fill" onclick="document.getElementById('file-inp').click()">📁 Browse Files</button>
+        <button class="btn-g btn-ghost" onclick="startCamera()" style="border:1.5px solid rgba(78,207,144,0.45);">📷 Camera</button>
+        <button class="btn-g btn-ghost" onclick="startVoice()" style="border:1.5px solid rgba(78,207,144,0.35);">🎙️ Voice</button>
+      </div>
+      <input type="file" id="file-inp" accept="image/*" onchange="handleFile(event)">
+      <div id="preview-zone">
+        <div class="img-wrap" id="imgWrap">
+          <img id="prev-img" alt="Preview"/>
+          <div class="scan-overlay" id="scanOverlay">
+            <div class="scan-grid"></div>
+            <div class="scan-pulse"></div>
+            <div class="scan-line"></div>
+            <div class="scan-corners"></div>
+            <div class="scan-corner-tr"></div>
+            <div class="scan-corner-bl"></div>
+            <div class="scan-txt"><span class="scan-dot"></span> SCANNING...</div>
+          </div>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="progBar"></div></div>
+        <div class="prog-txt" id="progTxt">Analyzing...</div>
+      </div>
+    </div>
+    <div class="samples">
+      <p>🧪 No image? Try a quick sample:</p>
+      <div class="sample-row">
+        <button class="btn-g btn-fill" onclick="demo('Plastic Bottle','Recyclable',92,'plastic')">🍶 Plastic</button>
+        <button class="btn-g btn-fill" onclick="demo('Food Waste','Organic',88,'organic')">🍎 Food</button>
+        <button class="btn-g btn-fill" onclick="demo('Old Battery','Hazardous',96,'hazardous')">🔋 Battery</button>
+        <button class="btn-g btn-fill" onclick="demo('Cardboard Box','Recyclable',94,'paper')">📦 Cardboard</button>
+        <button class="btn-g btn-fill" onclick="demo('Glass Jar','Recyclable',91,'glass')">🫙 Glass</button>
+        <button class="btn-g btn-fill" onclick="demo('Coffee Cup','Non-Recyclable',85,'coffee')">☕ Coffee Cup</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── RESULT ─── -->
+<section id="result">
+  <div class="gc res-wrap" id="resWrap">
+    <svg style="position:absolute;width:0;height:0"><defs>
+      <linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#7ddcad"/>
+        <stop offset="100%" stop-color="#2ebb76"/>
+      </linearGradient>
+    </defs></svg>
+    <div class="res-header">
+      <span>🧠</span>
+      <span>Sortify AI Result</span>
+      <div class="analyzed-badge">✓ ANALYZED</div>
+    </div>
+    <div class="res-body">
+      <div class="res-left">
+        <div class="ring-wrap">
+          <svg width="128" height="128" viewBox="0 0 128 128">
+            <circle class="ring-bg" cx="64" cy="64" r="54"/>
+            <circle class="ring-prog" id="ringProg" cx="64" cy="64" r="54"/>
+          </svg>
+          <div class="ring-inner">
+            <div class="ring-pct" id="ringPct">0%</div>
+            <div class="ring-lbl">confidence</div>
+          </div>
+        </div>
+        <img class="waste-result-img" id="wasteResultImg" src="" alt="Waste"/>
+        <div class="waste-name" id="wasteName">—</div>
+        <span class="type-badge" id="typeBadge">—</span>
+      </div>
+      <div class="res-right">
+        <h3>♻️ Disposal Guide</h3>
+        <div id="dispInfo"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TIPS ─── -->
+<section id="tips">
+  <div class="sec-head rv">
+    <div class="sec-label">Eco Tips</div>
+    <h2 class="sec-title">Personalised Eco Tips</h2>
+    <p class="sec-sub">Smart suggestions tailored to your scanned waste type</p>
+  </div>
+  <div class="tips-grid" id="tipsGrid"></div>
+  <div id="tips-ph">🔍 Classify something above to unlock your personalised tips!</div>
+</section>
+
+<!-- ─── IMPACT ─── -->
+<section id="impact">
+  <div class="sec-head rv">
+    <div class="sec-label">Your Impact</div>
+    <h2 class="sec-title">Every Scan Counts</h2>
+    <p class="sec-sub">Real numbers. Real difference.</p>
+  </div>
+  <div class="impact-wrap">
+    <div class="gc impact-hero rv">
+      <div class="big-num" id="bigNum">0 kg</div>
+      <div class="big-lbl">of pollution prevented through correct waste disposal</div>
+      <div class="streak-wrap">
+        <div class="streak-lbl">🔥 Eco Streak — <span id="streakD">7</span> days active</div>
+        <div class="streak-track"><div class="streak-bar" id="streakBar"></div></div>
+        <div class="streak-pts"><span id="ecoPts">0</span> Eco Points</div>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="gc stat-card rv"><div class="stat-n" data-target="1240">0</div><div class="stat-l">Items Classified Today</div></div>
+      <div class="gc stat-card rv"><div class="stat-n" data-target="89">0</div><div class="stat-l">% Accuracy Rate</div></div>
+      <div class="gc stat-card rv"><div class="stat-n" data-target="340">0</div><div class="stat-l">kg CO₂ Saved This Week</div></div>
+      <div class="gc stat-card rv"><div class="stat-n" data-target="52">0</div><div class="stat-l">Active Cities</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── NEARBY ─── -->
+<section id="nearby">
+  <div class="sec-head rv">
+    <div class="sec-label">Near You</div>
+    <h2 class="sec-title">Nearby Recycling Centers</h2>
+    <p class="sec-sub">Drop off your classified waste at the closest facility</p>
+  </div>
+  <div class="rv">
+    <div class="map-box">
+      <div class="map-grid-bg" id="mapBg"></div>
+      <div class="pin" style="top:26%;left:34%">♻️<div class="pin-tip">Green Recycle Hub · 0.8 km</div></div>
+      <div class="pin" style="top:54%;left:57%">🗑️<div class="pin-tip">City Waste Center · 1.4 km</div></div>
+      <div class="pin" style="top:20%;left:66%">⚡<div class="pin-tip">E-Waste Drop Point · 2.1 km</div></div>
+      <div class="pin" style="top:65%;left:24%">🌿<div class="pin-tip">Compost Station · 1.9 km</div></div>
+      <div class="pin" style="top:40%;left:76%">⚠️<div class="pin-tip">Hazmat Disposal · 3.2 km</div></div>
+      <div class="map-legend-box">
+        <h4>📍 Nearest to You</h4>
+        <div class="nb-item"><div class="nb-dot" style="background:#7ddcad"></div>Green Recycle Hub — 0.8 km</div>
+        <div class="nb-item"><div class="nb-dot" style="background:#A0D8EF"></div>City Waste Center — 1.4 km</div>
+        <div class="nb-item"><div class="nb-dot" style="background:#FFD7A0"></div>E-Waste Drop — 2.1 km</div>
+        <div class="nb-item"><div class="nb-dot" style="background:#C8F0A8"></div>Compost Station — 1.9 km</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FEEDBACK ─── -->
+<section id="feedback">
+  <div class="sec-head rv">
+    <div class="sec-label">Feedback</div>
+    <h2 class="sec-title">Tell Us What You Think</h2>
+    <p class="sec-sub">Your feedback helps us make Sortify smarter and better for everyone</p>
+  </div>
+  <div class="feedback-wrap rv">
+    <div class="gc fb-form" id="fbForm">
+      <div class="fb-row">
+        <div class="fb-group">
+          <label>Your Name</label>
+          <input type="text" id="fbName" placeholder="e.g. Priya Sharma"/>
+        </div>
+        <div class="fb-group">
+          <label>Email Address</label>
+          <input type="email" id="fbEmail" placeholder="you@example.com"/>
+        </div>
+      </div>
+      <div class="fb-group">
+        <label>What are you writing about?</label>
+        <select id="fbType">
+          <option value="">Select a topic...</option>
+          <option>Classification Accuracy</option>
+          <option>App Design & Experience</option>
+          <option>Eco Tips Quality</option>
+          <option>New Feature Suggestion</option>
+          <option>Bug Report</option>
+          <option>General Feedback</option>
+        </select>
+      </div>
+      <div class="fb-group">
+        <label>Rate your experience</label>
+        <div class="star-row" id="starRow">
+          <span class="star" data-v="1">★</span>
+          <span class="star" data-v="2">★</span>
+          <span class="star" data-v="3">★</span>
+          <span class="star" data-v="4">★</span>
+          <span class="star" data-v="5">★</span>
+        </div>
+      </div>
+      <div class="fb-group">
+        <label>Your Message</label>
+        <textarea id="fbMsg" placeholder="Share your thoughts, suggestions, or report an issue..."></textarea>
+      </div>
+      <button class="fb-submit" onclick="submitFeedback()">💬 Send Feedback</button>
+    </div>
+    <div class="gc fb-success" id="fbSuccess">
+      <div class="success-icon">🌿</div>
+      <h3>Thank you for your feedback!</h3>
+      <p>Your voice helps us grow. We read every message and use it to improve Sortify for the whole community.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+  <div class="sec-head rv">
+    <div class="sec-label">About Us</div>
+    <h2 class="sec-title">Built for the Planet</h2>
+    <p class="sec-sub">A passionate team on a mission to make waste management effortless</p>
+  </div>
+  <div class="about-grid rv">
+    <div class="about-img-col">
+      <div class="about-main-img gc">
+        <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=700&q=80" alt="Recycling team sorting waste"/>
+      </div>
+      <div class="about-badge-float">
+        <div class="big">3.2M+</div>
+        <div class="lbl">Items Sorted</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="sec-label">Our Story</div>
+      <h2>We believe technology can heal the planet</h2>
+      <p>Sortify was born from a simple frustration — recycling bins with confusing labels and waste that ends up in the wrong place. Our team of environmental engineers, AI researchers, and UX designers came together to build a solution that makes correct waste disposal as easy as taking a photo.</p>
+      <p>Launched in 2024, Sortify has already helped over 120,000 users across 52 cities sort their waste correctly, preventing thousands of kilograms of recyclable material from hitting landfills.</p>
+      <div class="mission-pills">
+        <span class="m-pill">🌍 Zero Landfill Future</span>
+        <span class="m-pill">🤖 AI-Powered</span>
+        <span class="m-pill">🌱 Carbon Conscious</span>
+        <span class="m-pill">📱 Accessible to All</span>
+        <span class="m-pill">🏙️ 52 Cities Active</span>
+      </div>
+      <div class="team-row">
+        <div class="team-chip">
+          
+          <div class="team-info">
+            <span class="team-name">Yashvi Gohel</span>
+            <span class="team-role">Co-founder & CEO</span>
+          </div>
+        </div>
+        <div class="team-chip">
+          
+          <div class="team-info">
+            <span class="team-name">Vraj Gandhi</span>
+            <span class="team-role">Founder</span>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="foot-logo">
+    <svg width="28" height="28" viewBox="0 0 38 38" fill="none">
+      <rect width="38" height="38" rx="11" fill="url(#flg)"/>
+      <rect x="8" y="22" width="4" height="9" rx="2" fill="white" opacity="0.9"/>
+      <rect x="14" y="16" width="4" height="15" rx="2" fill="white" opacity="0.8"/>
+      <rect x="20" y="11" width="4" height="20" rx="2" fill="white" opacity="0.7"/>
+      <rect x="26" y="7" width="4" height="24" rx="2" fill="white" opacity="0.6"/>
+      <path d="M25 6 Q31 4 33 10 Q27 11 25 6Z" fill="rgba(255,255,255,0.85)"/>
+      <defs><linearGradient id="flg" x1="0" y1="0" x2="38" y2="38"><stop offset="0%" stop-color="#2ebb76"/><stop offset="100%" stop-color="#0ea5a0"/></linearGradient></defs>
+    </svg>
+    <span class="foot-logo-text">Sortify</span>
+  </div>
+  <p>Sort Smart. Live Green. Making waste classification effortless for everyone.</p>
+  <div class="foot-links">
+    <a href="#categories">Categories</a>
+    <a href="#upload">Classify Waste</a>
+    <a href="#impact">Impact</a>
+    <a href="#nearby">Find Centers</a>
+    <a href="#feedback">Feedback</a>
+    <a href="#about">About Us</a>
+  </div>
+  <p style="margin-top:10px;font-size:13px;">Built with 💚 for a cleaner planet · © 2025 Sortify</p>
+</footer>
+
+<script>
+/* ─── THEME ─── */
+let dark=false;
+document.getElementById('themeBtn').onclick=function(){
+  dark=!dark;
+  document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+  this.textContent=dark?'☀️ Light':'🌙 Dark';
+};
+
+/* ─── REVEAL ─── */
+const rvObs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');rvObs.unobserve(x.target);}});},{threshold:0.1});
+document.querySelectorAll('.rv').forEach(el=>rvObs.observe(el));
+
+/* ─── COUNTER ─── */
+function animCount(el){const t=parseInt(el.dataset.target);let c=0;const s=t/65;const tm=setInterval(()=>{c=Math.min(c+s,t);el.textContent=Math.floor(c).toLocaleString();if(c>=t)clearInterval(tm);},18);}
+const cObs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.querySelectorAll('[data-target]').forEach(animCount);cObs.unobserve(x.target);}});},{threshold:0.3});
+cObs.observe(document.getElementById('impact'));
+
+/* ─── IMPACT ANIM ─── */
+const iObs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){
+  let v=0;const tm=setInterval(()=>{v=Math.min(v+0.7,47.3);document.getElementById('bigNum').textContent=v.toFixed(1)+' kg';if(v>=47.3)clearInterval(tm);},20);
+  setTimeout(()=>{document.getElementById('streakBar').style.width='72%';},400);
+  let p=0;const pt=setInterval(()=>{p=Math.min(p+17,1340);document.getElementById('ecoPts').textContent=p.toLocaleString();if(p>=1340)clearInterval(pt);},15);
+  iObs.unobserve(x.target);
+}});},{threshold:0.3});
+iObs.observe(document.getElementById('impact'));
+
+/* ─── MAP GRID ─── */
+const mg=document.getElementById('mapBg');
+for(let i=0;i<60;i++){const c=document.createElement('div');c.className='mc';mg.appendChild(c);}
+
+/* ─── DRAG & DROP ─── */
+function handleDragOver(e){e.preventDefault();document.getElementById('dropZone').classList.add('over');}
+function handleDragLeave(){document.getElementById('dropZone').classList.remove('over');}
+function handleDrop(e){e.preventDefault();document.getElementById('dropZone').classList.remove('over');const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('image/'))processFile(f);}
+function handleFile(e){const f=e.target.files[0];if(f)processFile(f);}
+
+function processFile(f){
+  const r=new FileReader();
+  r.onload=e=>{
+    const img=document.getElementById('prev-img');
+    img.src=e.target.result;
+    document.getElementById('preview-zone').style.display='block';
+    // Show scan animation
+    const overlay=document.getElementById('scanOverlay');
+    overlay.style.display='block';
+    analyze(()=>{
+      // Hide scan overlay
+      overlay.style.display='none';
+      const types=[['Plastic Bottle','Recyclable',92,'plastic'],['Cardboard','Recyclable',94,'paper'],['Food Waste','Organic',88,'organic'],['Glass Item','Recyclable',91,'glass'],['E-Waste','Hazardous',95,'hazardous']];
+      const t=types[Math.floor(Math.random()*types.length)];
+      demo(...t);
+    });
+  };
+  r.readAsDataURL(f);
+}
+
+function analyze(cb){
+  const bar=document.getElementById('progBar'),txt=document.getElementById('progTxt');
+  const msgs=['Initializing scan...','Detecting material...','Running AI model...','Generating result...'];
+  let w=0,mi=0;
+  const tm=setInterval(()=>{
+    w=Math.min(w+1.1,100);bar.style.width=w+'%';
+    if(w%25<1.1&&mi<msgs.length)txt.textContent=msgs[mi++];
+    if(w>=100){clearInterval(tm);txt.textContent='✅ Classification complete!';setTimeout(cb,350);}
+  },30);
+}
+
+function startCamera(){alert('📷 Camera: This would trigger navigator.mediaDevices.getUserMedia() for live scanning!');}
+function startVoice(){
+  if('webkitSpeechRecognition'in window||'SpeechRecognition'in window){
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    const rec=new SR();
+    rec.onresult=e=>{
+      const s=e.results[0][0].transcript.toLowerCase();
+      if(s.includes('plastic'))demo('Plastic Bottle','Recyclable',92,'plastic');
+      else if(s.includes('food'))demo('Food Waste','Organic',88,'organic');
+      else if(s.includes('battery')||s.includes('electronic'))demo('Old Battery','Hazardous',96,'hazardous');
+      else if(s.includes('glass'))demo('Glass Jar','Recyclable',91,'glass');
+      else if(s.includes('coffee'))demo('Coffee Cup','Non-Recyclable',85,'coffee');
+      else demo('Cardboard Box','Recyclable',94,'paper');
+    };
+    rec.start();
+  } else alert('🎙️ Say: "plastic", "food", "battery", "glass", or "coffee" to classify!');
+}
+
+/* ─── WASTE DATA ─── */
+const WD={
+  plastic:{img:'https://cdn-icons-png.flaticon.com/512/2463/2463490.png',color:'#A0D8EF',tc:'#1a6080',badge:'Recyclable',
+    info:[{i:'🗑️',t:'Place in the blue recycling bin. Rinse before disposal.'},{i:'⚠️',t:'Remove caps and labels for better recycling efficiency.'},{i:'🏭',t:'Processed at local plastic facility into new materials.'},{i:'💡',t:'Reuse bottles multiple times before recycling them.'}],
+    tips:[{icon:'🔄',h:'Clean Before Recycling',t:'Rinsing plastic removes food contamination that ruins entire batches.'},{icon:'🛍️',h:'Reduce Single-Use',t:'Switching to reusables saves ~1,460 bottles per person per year.'},{icon:'♻️',h:'Check the Number',t:'Look for ♻ numbers 1–7. #1 (PET) and #2 (HDPE) are most recyclable.'},{icon:'🌊',h:'Ocean Impact',t:'8 million tons of plastic enter oceans yearly. Correct disposal prevents this.'}]},
+  organic:{img:'https://cdn-icons-png.flaticon.com/512/3075/3075977.png',color:'#A8E6CF',tc:'#1a5c38',badge:'Organic / Compostable',
+    info:[{i:'🌱',t:'Use the green compost bin or home compost pile.'},{i:'🐛',t:'Vermicomposting turns scraps into rich fertilizer in weeks.'},{i:'🏡',t:'Never landfill — organic waste produces methane when buried.'},{i:'💧',t:'Keep compost moist but not waterlogged for best results.'}],
+    tips:[{icon:'🌿',h:'Start Composting',t:'A small bin diverts 30% of household waste from landfill.'},{icon:'🥗',h:'Plan Your Meals',t:'Food waste starts with overbuying. Planning cuts waste by 40%.'},{icon:'🌍',h:'Methane Impact',t:'Landfilled food creates methane — 25× more potent than CO₂.'},{icon:'🪴',h:'Feed Your Garden',t:'Compost improves soil health and replaces chemical fertilizers.'}]},
+  hazardous:{img:'https://cdn-icons-png.flaticon.com/512/922/922688.png',color:'#FFD7A0',tc:'#7a3e00',badge:'Hazardous — Handle Carefully',
+    info:[{i:'🚫',t:'Never put in regular trash or recycling bins.'},{i:'🏥',t:'Take to designated hazardous waste collection center.'},{i:'🧤',t:'Handle with gloves — contains toxic heavy metals.'},{i:'📍',t:'See the map below for your nearest disposal point.'}],
+    tips:[{icon:'🔋',h:'Battery Crisis',t:'One battery contaminates 60,000 liters of water if landfilled.'},{icon:'🏪',h:'Free Drop-offs',t:'Many electronics stores accept batteries and e-waste for free.'},{icon:'⚡',h:'Go Rechargeable',t:'Rechargeable batteries reduce hazardous waste by up to 90%.'},{icon:'☢️',h:'E-Waste Facts',t:'Only 17% of global e-waste is formally recycled. Change that.'}]},
+  paper:{img:'https://cdn-icons-png.flaticon.com/512/1973/1973493.png',color:'#C8F0A8',tc:'#2a5010',badge:'Recyclable',
+    info:[{i:'📰',t:'Flatten boxes and place in the paper recycling bin.'},{i:'💧',t:'Keep paper dry — wet paper cannot be recycled.'},{i:'🔄',t:'Recycling one ton saves 17 trees and 7,000 gallons of water.'},{i:'✂️',t:'Remove tape, staples, and plastic windows first.'}],
+    tips:[{icon:'🌲',h:'Save a Forest',t:'Recycling cardboard uses 75% less energy than virgin production.'},{icon:'📦',h:'Reuse First',t:'Cardboard boxes can be reused many times before recycling.'},{icon:'🖨️',h:'Go Paperless',t:'Digital billing saves 23 lbs of wood per household per year.'},{icon:'♻️',h:'Separate Grades',t:'Keep newspaper, cardboard, and office paper separate for better yields.'}]},
+  glass:{img:'https://cdn-icons-png.flaticon.com/512/2203/2203124.png',color:'#A0D8EF',tc:'#1a5070',badge:'Recyclable',
+    info:[{i:'🫙',t:'Rinse jars and bottles, place in the glass recycling bin.'},{i:'🎨',t:'Separate by color if your facility requires it.'},{i:'♾️',t:'Glass can be recycled infinitely without quality loss.'},{i:'🔪',t:'Wrap broken glass in newspaper before disposal for safety.'}],
+    tips:[{icon:'♾️',h:'Infinite Life',t:'Glass never degrades — it can be recycled forever and ever.'},{icon:'🌡️',h:'Energy Saving',t:'Recycled glass melts at lower temps, saving 30% energy.'},{icon:'🛒',h:'Choose Glass',t:'Glass packaging is endlessly recyclable — prefer it when possible.'},{icon:'🏺',h:'Upcycle It',t:'Old jars become perfect storage containers, vases, and candle holders.'}]},
+  coffee:{img:'https://cdn-icons-png.flaticon.com/512/1046/1046784.png',color:'#F5D5B0',tc:'#6b3a1f',badge:'Non-Recyclable / Special Disposal',
+    info:[{i:'☕',t:'Most coffee cups are lined with plastic — not recyclable curbside.'},{i:'🗑️',t:'Check for specialised cup recycling programmes in your area.'},{i:'🌱',t:'Compostable cups exist — look for certified compostable labels.'},{i:'🔁',t:'Best option: switch to a reusable travel mug.'}],
+    tips:[{icon:'🧴',h:'The Liner Problem',t:'Coffee cups have a thin plastic lining that prevents recycling.'},{icon:'☕',h:'Go Reusable',t:'A reusable cup saves 500+ disposable cups per year per person.'},{icon:'🏷️',h:'Look for Labels',t:'Certified compostable cups can go in the green bin.'},{icon:'🌍',h:'Massive Scale',t:'500 billion disposable cups are used worldwide every year.'}]}
+};
+
+function demo(name,cat,conf,type){
+  const d=WD[type]||WD.plastic;
+  document.getElementById('result').scrollIntoView({behavior:'smooth',block:'center'});
+  const rw=document.getElementById('resWrap');
+  rw.style.display='block';
+  const offset=338-(338*conf/100);
+  setTimeout(()=>{
+    document.getElementById('ringProg').style.strokeDashoffset=offset;
+    let c=0;const tm=setInterval(()=>{c=Math.min(c+1,conf);document.getElementById('ringPct').textContent=c+'%';if(c>=conf)clearInterval(tm);},14);
+  },300);
+  document.getElementById('wasteName').textContent=name;
+  document.getElementById('wasteResultImg').src=d.img;
+  const tb=document.getElementById('typeBadge');
+  tb.textContent=d.badge;tb.style.background=d.color+'44';tb.style.color=d.tc;
+  document.getElementById('dispInfo').innerHTML=d.info.map(x=>`<div class="d-row"><span class="d-icon">${x.i}</span><span class="d-text">${x.t}</span></div>`).join('');
+  showTips(d.tips);
+  const cur=parseFloat(document.getElementById('bigNum').textContent)||0;
+  document.getElementById('bigNum').textContent=(cur+2.4).toFixed(1)+' kg';
+  const pts=parseInt(document.getElementById('ecoPts').textContent.replace(/,/g,''))||0;
+  document.getElementById('ecoPts').textContent=(pts+50).toLocaleString();
+}
+
+function showTips(tips){
+  document.getElementById('tips-ph').style.display='none';
+  const g=document.getElementById('tipsGrid');
+  g.style.display='grid';
+  g.innerHTML=tips.map((t,i)=>`<div class="gc tip-card" style="transition-delay:${i*0.11}s"><span class="tip-icon">${t.icon}</span><h3>${t.h}</h3><p>${t.t}</p></div>`).join('');
+  setTimeout(()=>g.querySelectorAll('.tip-card').forEach(c=>c.classList.add('in')),80);
+  document.getElementById('tips').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* ─── STAR RATING ─── */
+let starRating=0;
+document.querySelectorAll('.star').forEach(s=>{
+  s.addEventListener('mouseover',()=>{const v=+s.dataset.v;document.querySelectorAll('.star').forEach(x=>x.classList.toggle('on',+x.dataset.v<=v));});
+  s.addEventListener('mouseout',()=>{document.querySelectorAll('.star').forEach(x=>x.classList.toggle('on',+x.dataset.v<=starRating));});
+  s.addEventListener('click',()=>{starRating=+s.dataset.v;document.querySelectorAll('.star').forEach(x=>x.classList.toggle('on',+x.dataset.v<=starRating));});
+});
+
+/* ─── FEEDBACK SUBMIT ─── */
+function submitFeedback(){
+  const name=document.getElementById('fbName').value.trim();
+  const email=document.getElementById('fbEmail').value.trim();
+  const msg=document.getElementById('fbMsg').value.trim();
+  if(!name||!email||!msg){alert('Please fill in your name, email, and message.');return;}
+  document.getElementById('fbForm').style.display='none';
+  document.getElementById('fbSuccess').style.display='block';
+}
+</script>
+</body>
+</html>
